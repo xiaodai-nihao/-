@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>45套题答题系统</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- 首页 -->
+    <div id="page-home" class="page active">
+      <header class="hero">
+        <h1>45套题答题系统</h1>
+        <p class="subtitle" id="bank-info">加载题库中...</p>
+      </header>
+
+      <section class="mode-cards">
+        <div class="mode-card" data-mode="practice">
+          <div class="mode-icon">📖</div>
+          <h2>练习模式</h2>
+          <p>逐题作答，提交后立即显示正确答案与解析</p>
+        </div>
+        <div class="mode-card" data-mode="exam">
+          <div class="mode-icon">📝</div>
+          <h2>考试模式</h2>
+          <p>全部做完后统一批改，模拟真实考试</p>
+        </div>
+        <div class="mode-card" data-mode="wrong">
+          <div class="mode-icon">🔄</div>
+          <h2>错题模式</h2>
+          <p>针对积累的错题专项练习，巩固薄弱点</p>
+          <span class="badge" id="wrong-count-badge">0 道错题</span>
+        </div>
+      </section>
+
+      <section class="settings-panel" id="settings-panel">
+        <h3>练习设置</h3>
+        <div class="setting-row">
+          <label>题型筛选</label>
+          <div class="chip-group" id="type-filter">
+            <button class="chip active" data-type="all">全部</button>
+            <button class="chip" data-type="judge">判断题</button>
+            <button class="chip" data-type="single">单选题</button>
+            <button class="chip" data-type="multiple">多选题</button>
+          </div>
+        </div>
+        <div class="setting-row">
+          <label>题目数量</label>
+          <select id="question-count">
+            <option value="10">10 题</option>
+            <option value="20" selected>20 题</option>
+            <option value="50">50 题</option>
+            <option value="100">100 题</option>
+            <option value="all">全部题目</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <label>题目顺序</label>
+          <select id="question-order">
+            <option value="sequential">顺序出题</option>
+            <option value="random" selected>随机出题</option>
+          </select>
+        </div>
+        <button class="btn btn-primary btn-large" id="btn-start">开始答题</button>
+      </section>
+
+      <section class="history-panel">
+        <div class="panel-header">
+          <h3>练习记录</h3>
+          <button class="btn btn-text" id="btn-clear-history">清空记录</button>
+        </div>
+        <div id="session-list" class="session-list">
+          <p class="empty-hint">暂无练习记录</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- 答题页 -->
+    <div id="page-quiz" class="page">
+      <header class="quiz-header">
+        <button class="btn btn-text" id="btn-quit">← 退出</button>
+        <div class="quiz-meta">
+          <span id="mode-label" class="mode-tag"></span>
+          <span id="progress-text">1 / 20</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </header>
+
+      <main class="quiz-body" id="quiz-body"></main>
+
+      <footer class="quiz-footer" id="quiz-footer">
+        <button class="btn btn-secondary" id="btn-prev" disabled>上一题</button>
+        <button class="btn btn-primary" id="btn-submit">提交答案</button>
+        <button class="btn btn-primary" id="btn-next" style="display:none">下一题</button>
+        <button class="btn btn-primary" id="btn-finish-exam" style="display:none">交卷</button>
+      </footer>
+    </div>
+
+    <!-- 结果页 -->
+    <div id="page-result" class="page">
+      <div class="result-card">
+        <div class="result-score" id="result-score">85%</div>
+        <p class="result-summary" id="result-summary"></p>
+        <div class="result-stats">
+          <div class="stat-item correct">
+            <span class="stat-num" id="stat-correct">0</span>
+            <span class="stat-label">正确</span>
+          </div>
+          <div class="stat-item wrong">
+            <span class="stat-num" id="stat-wrong">0</span>
+            <span class="stat-label">错误</span>
+          </div>
+          <div class="stat-item total">
+            <span class="stat-num" id="stat-total">0</span>
+            <span class="stat-label">总题数</span>
+          </div>
+        </div>
+        <div class="result-actions">
+          <button class="btn btn-primary" id="btn-review-wrong">查看本次错题</button>
+          <button class="btn btn-secondary" id="btn-back-home">返回首页</button>
+        </div>
+      </div>
+      <section class="wrong-review" id="wrong-review-section" style="display:none">
+        <h3>本次错题详情</h3>
+        <div id="wrong-review-list"></div>
+      </section>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
